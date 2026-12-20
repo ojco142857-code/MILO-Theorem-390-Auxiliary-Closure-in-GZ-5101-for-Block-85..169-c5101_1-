@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{\textbf{Cierre auxiliar en el anillo gaussiano modular $\mathrm{GZ}(5101)$ sobre el bloque $85 \le m \le 169$ y orden exacto $\tau_Q = 425$}\\[0.4em]
+\large Teorema \#390 del \'Indice Maestro de MILO (\texttt{c5101\_1})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{20 de diciembre de 2026}
+
+\makeatletter
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{table}%
+  \par\smallskip\noindent\parbox{\textwidth}{\centering\small\textbf{Tabla \thetable:} #1}\par\medskip
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco del problema abierto de los cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($9/9$, $+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), el Nivel 3 de MILO ($\omega(E) = 3$) formaliza en el C\'odigo \#3 (\emph{Cierre Ampliado $4080$--$661$}, Bloque Modular 3) el cierre auxiliar en el anillo gaussiano modular $\mathrm{GZ}(5101) = (\mathbb{Z}/5101\mathbb{Z}) \times (\mathbb{Z}/5101\mathbb{Z})$ para la familia asociada a los primos $5, 17, 661$. Dado el generador unitario $h_{17} = (3160, 2735)$ de orden exacto $\tau_Q = 425 = 5^2 \cdot 17$ y la fase fija $h_{661}^2 = (4240, 3425)$, el cierre exhaustivo de los $425$ exponentes $m \in \mathrm{Fin}\,425$ se divide en cinco bloques de $85$ valores verificables en el n\'ucleo puro de Lean 4. En este art\'iculo presentamos y extendemos estructuralmente el \textbf{Teorema \#390} (\path{c5101_1}), segundo bloque de dicha partici\'on ($85 \le m \le 169$). Certificamos en Lean 4.36.0 + Mathlib cuatro motores complementarios: (i) primalidad de $5101$, normas unitarias de $h_{17}$ y $h_{661}$, normalizaci\'on $289 \cdot h_{17} = (161, -240)$, fase $h_{661}^2 = (4240, 3425)$ y orden exacto $425$ de $h_{17}$; (ii) el criterio algebraico universal sobre cualquier primo impar $s$ ($D = D' \lor D + D' = 0 \iff u = 0 \lor v = 0 \iff (Z^2)_2 = 0$); (iii) la exclusi\'on estricta en todo el bloque $85 \le m \le 169$ ($Z_1 \neq 0$, $Z_2 \neq 0$, $(Z^2)_2 \neq 0$); y (iv) los testigos exactos en las fronteras $m = 85$ ($D = 795, D' = 794$) y $m = 169$ ($D = 4110, D' = 3738$), junto con la necesidad de excluir $m = 0$ y $m = 425$ ($D + D' = 0$).
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3\times 3$, Nivel 3 ($\omega(E) = 3$), enteros gaussianos m\'odulo $5101$, orden multiplicativo $425$, cierre auxiliar, verificaci\'on formal en Lean 4, Proyecto MILO.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema del cuadrado m\'agico $3\times 3$ de cuadrados perfectos pide hallar nueve enteros positivos distintos cuyos cuadrados conformen una matriz $3\times 3$ primitiva con las ocho sumas m\'agicas (tres filas, tres columnas y dos diagonales) iguales a $3 E^2$, donde $E \in \mathbb{Z}_{>0}$ es la ra\'iz central. El problema ha sido investigado desde enfoques diof\'anticos, de curvas el\'ipticas y de geometr\'ia aritm\'etica por Bremner~\cite{bremner}, Cain~\cite{cain}, Rome y Yamagishi~\cite{romeyamagishi}, y Auel y Singer~\cite{auelsinger}.
+
+En la estratificaci\'on de MILO por el n\'umero de factores primos distintos $\omega(E)$ del centro, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados. En el Nivel 3 ($N_3$, $\omega(E) = 3$), el C\'odigo \#3 (\emph{Cierre Ampliado $4080$--$661$}) estudia la familia de centros asociada a los primos $\{5, 17, 661\}$. En su Bloque Modular 3 (\path{FORMAL_N3/Codigo03_MILO4080_661_Bloque3_Constantes_Log661_CierreAux.lean}), la funci\'on \path{cierre_auxiliar} proyecta las fases gaussianas al m\'odulo primo auxiliar $s = 5101$ ($5101 - 1 = 5100 = 2^2 \cdot 3 \cdot 5^2 \cdot 17$), equipando $\mathrm{GZ}(5101) = (\mathbb{Z}/5101\mathbb{Z})^2$ con el producto gaussiano
+\[
+(a, b) \cdot (c, d) = (a c - b d,\; a d + b c).
+\]
+Los elementos normalizados son $h_{17} = (3160, 2735)$ y $h_{661} = (681, 995)$, con fase fija $h_{661}^2 = (4240, 3425) = (x_2, y_2)$. Para cada exponente $m \in \mathbb{N}$, sea $Z = h_{17}^m = (u, v)$ y definamos
+\begin{equation}\label{eq:DDp390}
+D(m) = u \cdot 3425 + v \cdot 4240, \qquad D'(m) = -(u \cdot 3425) + v \cdot 4240 \qquad \text{en } \mathbb{Z}/5101\mathbb{Z}.
+\end{equation}
+Para evitar compilaciones lentas y mantener verificaci\'on pura sin \path{native_decide}, el rango completo $m \in \mathrm{Fin}\,425$ se divide en cinco bloques de $85$ exponentes (\path{c5101_0}--\path{c5101_4}). El objeto de este art\'iculo es el \textbf{Teorema \#390} (\path{c5101_1}), segundo bloque de dicha partici\'on ($85 \le m \le 169$).
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#390 (\path{c5101_1}) y su extensi\'on estructural.}
+\begin{enumerate}
+\item (\emph{Extracto puro \#390}) Para todo $r \in \mathrm{Fin}\,85$, si $D(85 + r) = D'(85 + r)$ o $D(85 + r) + D'(85 + r) = 0$ en $\mathbb{Z}/5101\mathbb{Z}$, entonces $85 + r = 0$.
+\item (\emph{Exclusi\'on estricta}) Para todo $m \in \mathbb{N}$ con $85 \le m \le 169$, poniendo $Z = h_{17}^m$, se cumplen incondicionalmente $\neg(D(m) = D'(m) \lor D(m) + D'(m) = 0)$, $Z_1 \neq 0$, $Z_2 \neq 0$ y $(Z^2)_2 \neq 0$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema \#390 y sus motores cierran incondicionalmente el bloque $85 \le m \le 169$ dentro del cierre auxiliar $\bmod\,5101$ del C\'odigo \#3 (que, sumado a los otros cuatro bloques \path{c5101_0}, \path{c5101_2}, \path{c5101_3}, \path{c5101_4}, fuerza $m = 0$ en $\mathrm{Fin}\,425$ y, por tanto, $25 \mid m$). Este resultado \emph{no} cierra por s\'i solo los restantes bloques del C\'odigo \#3, ni los restantes frentes abiertos de $c = 2$ y $c = 1$ en $N_3$, ni el cierre global de $N_3$, ni el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\section{Geometr\'ia modular en $\mathrm{GZ}(5101)$ y motores estructurales}
+
+\subsection{Motor 1: normas unitarias, normalizaci\'on y orden impar $\tau_Q = 425$}
+
+El m\'odulo $s = 5101$ es primo con $5101 \equiv 1 \pmod 4$. En $\mathrm{GZ}(5101)$, los generadores $h_{17} = (3160, 2735)$ y $h_{661} = (681, 995)$ yacen sobre la circunferencia unitaria modular:
+\[
+3160^2 + 2735^2 \equiv 1 \pmod{5101}, \qquad 681^2 + 995^2 \equiv 1 \pmod{5101}.
+\]
+Adem\'as, $h_{17}$ representa exactamente el cociente gaussiano $(161 - 240 i) / 289$ en $\mathrm{GZ}(5101)$, pues
+\[
+289 \cdot 3160 \equiv 161 \pmod{5101}, \qquad 289 \cdot 2735 \equiv 4861 \equiv -240 \pmod{5101},
+\]
+y la fase al cuadrado $h_{661}^2 = (4240, 3425)$ tiene ambas componentes no nulas en $\mathbb{Z}/5101\mathbb{Z}$.
+
+El Motor 1 (\path{geometria_norma_y_orden_425_h17_390}) certifica adem\'as el orden multiplicativo exacto $\tau_Q = 425 = 5^2 \cdot 17$ de $h_{17}$:
+\[
+h_{17}^{425} = (1, 0), \qquad h_{17}^{85} = (1712, 476) \neq (1, 0), \qquad h_{17}^{25} \neq (1, 0).
+\]
+Como los \'unicos factores primos de $425$ son $5$ y $17$, comprobar $h_{17}^{425/5} \neq (1, 0)$ y $h_{17}^{425/17} \neq (1, 0)$ fija el orden exacto en $425$. Un corolario estructural clave es que, al ser $425$ \emph{impar}, el subgrupo c\'iclico $\langle h_{17} \rangle$ no contiene a $(-1, 0)$ (de orden $2$) ni a $(0, \pm 1)$ (de orden $4$), lo que explica por qu\'e $m = 0$ es el \'unico exponente en $[0, 425)$ donde una componente de $h_{17}^m$ se anula.
+
+\subsection{Motor 2 y Motor 3: criterio algebraico universal y exclusi\'on en $[85, 169]$}
+
+Sobre cualquier cuerpo primo $\mathbb{Z}/s\mathbb{Z}$ con $s$ primo impar ($2 \neq 0$) y fase $(x_2, y_2)$ con $x_2 \neq 0$ y $y_2 \neq 0$, las definiciones $D = u y_2 + v x_2$ y $D' = -u y_2 + v x_2$ satisfacen
+\[
+D - D' = 2 u y_2, \qquad D + D' = 2 v x_2.
+\]
+Como $\mathbb{Z}/s\mathbb{Z}$ es un dominio \'integro y $2, x_2, y_2 \neq 0$, resulta la doble equivalencia (\path{criterio_algebraico_universal_390}):
+\[
+(D = D' \lor D + D' = 0) \;\Longleftrightarrow\; (u = 0 \lor v = 0) \;\Longleftrightarrow\; 2 u v = (Z^2)_2 = 0.
+\]
+Combinando este criterio en $s = 5101$ con el Teorema \#390 (\path{c5101_1}) —donde $85 + r \neq 0$ para todo $r \in \mathrm{Fin}\,85$—, el Motor 3 (\path{exclusion_estricta_bloque_85_169_390}) deduce incondicionalmente que, para todo $m \in [85, 169]$,
+\[
+\neg(D(m) = D'(m) \lor D(m) + D'(m) = 0), \qquad Z_1 \neq 0, \qquad Z_2 \neq 0, \qquad (Z^2)_2 \neq 0.
+\]
+
+\section{Auditor\'ia exacta en SymPy, testigos frontera y necesidad de $m = 0$}
+
+La verificaci\'on independiente en aritm\'etica exacta (\path{PRUEBAS/verificar_teorema_390_sympy.py}) recorre los $85$ exponentes $m \in [85, 169]$ y tambi\'en el per\'iodo completo $[0, 425)$, confirmando cero ceros en $[85, 169]$ y exactamente un cero global en $[0, 425)$: $m = 0$. La Tabla~\ref{tab:muestra390} exhibe los puntos frontera y centrales del bloque junto con los testigos de necesidad $m = 0$ y $m = 425$ certificados en el Motor 4 (\path{testigos_frontera_y_necesidad_m0_390}).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|r|r|r|r|r|r|l|}
+\hline
+$m$ & $u = Z_1$ & $v = Z_2$ & $D(m)$ & $D'(m)$ & $(D + D') \bmod 5101$ & Estado \\
+\hline
+$0$ & $1$ & $0$ & $3425$ & $1676$ & $0$ & Cero global ($v = 0$, $D + D' = 0$) \\
+$85$ & $1712$ & $476$ & $795$ & $794$ & $1589$ & Frontera inferior de \path{c5101_1} ($D - D' = 1$) \\
+$86$ & $1755$ & $4068$ & $3736$ & $5043$ & $3678$ & Interior del bloque \\
+$127$ & $1266$ & $2915$ & $77$ & $4778$ & $4855$ & Punto medio del bloque \\
+$169$ & $4340$ & $2306$ & $4110$ & $3738$ & $2747$ & Frontera superior de \path{c5101_1} \\
+$425$ & $1$ & $0$ & $3425$ & $1676$ & $0$ & Per\'iodo exacto ($h_{17}^{425} = (1, 0)$) \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on exacta en $\mathrm{GZ}(5101)$ de puntos frontera del bloque \texttt{c5101\_1} y de los ceros $m = 0, 425$.}
+\label{tab:muestra390}
+\end{center}
+
+Resulta destacable el extremo inferior $m = 85 = 425/5$: aunque $D(85) = 795$ y $D'(85) = 794$ difieren apenas en $1 \bmod 5101$, la igualdad $D = D'$ falla estrictamente, reflejando que $u = 1712 \neq 0$ en $\mathbb{Z}/5101\mathbb{Z}$.
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La formalizaci\'on consta de dos m\'odulos compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+\item \path{Teorema390BloqueC5101.lean} (extracto puro del Teorema \#390);
+\item \path{Teorema390BloqueC5101Verificado.lean} (objetivo Lake con los cuatro motores y el Teorema Maestro).
+\end{itemize}
+Ambos concluyeron con \path{EXIT_CODE = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry}, $0$ \path{sorryAx} y sin \path{native_decide}. La Tabla~\ref{tab:lean390} resume las declaraciones certificadas y los axiomas reportados por \path{#print axioms}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.9cm}|p{5.7cm}|p{4.1cm}|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico certificado & Axiomas (\path{#print axioms}) \\
+\hline
+\path{c5101_1} & Teorema \#390 puro: bloque $85 \le m \le 169$ en $\mathrm{GZ}(5101)$ & \path{propext}, \path{Quot.sound} \\
+\path{geometria_norma_y_orden_425_h17_390} & $5101$ primo, normas $1$, $289 h_{17} = (161, -240)$ y orden $425$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{criterio_algebraico_universal_390} & Equivalencia $D = D' \lor D + D' = 0 \leftrightarrow u = 0 \lor v = 0 \leftrightarrow (Z^2)_2 = 0$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{exclusion_estricta_bloque_85_169_390} & Exclusi\'on estricta en $[85, 169]$: $Z_1 \neq 0$, $Z_2 \neq 0$, $(Z^2)_2 \neq 0$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{testigos_frontera_y_necesidad_m0_390} & Testigos en $m = 85, 169$ y ceros exactos en $m = 0, 425$ & \path{propext}, \path{Quot.sound} \\
+\path{teorema_390_maestro} & Conjunci\'on maestra del Teorema \#390 y sus motores & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal en Lean 4.36.0 + Mathlib para el Teorema \#390 de MILO.}
+\label{tab:lean390}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain} A. J. Cain, \emph{On the $3\times 3$ magic square of squares problem}, manuscrito t\'ecnico y notas diof\'anticas (2019).
+\bibitem{romeyamagishi} N. Rome y S. Yamagishi, \emph{On the $3\times 3$ magic square of squares}, preimpreso arXiv (2024).
+\bibitem{auelsinger} A. Auel y J. Singer, \emph{Arithmetic geometry of $3\times 3$ magic squares of squares}, notas de investigaci\'on (2025).
+\bibitem{milo390} G. A. Rojas Avil\'es, \emph{M\'odulo formal \path{FORMAL_N3/Codigo03_MILO4080_661_Bloque3_Constantes_Log661_CierreAux.lean}}, l\'inea 154 (Teorema \#390 \path{c5101_1}), Proyecto MILO, 2026.
+\bibitem{demo390} G. A. Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#390 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_390.pdf}, Proyecto MILO, 2026.
+\end{thebibliography}
+
+\end{document}

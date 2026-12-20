@@ -1,0 +1,23 @@
+﻿VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+Teorema #390 de MILO (c5101_1)
+Fecha local (Honda, Tolima): 2026-12-20 12:39:59
+Modo de ejecucion: serie (LEAN_NUM_THREADS=1, -j 1)
+EXIT_CODE_1 (Teorema390BloqueC5101.lean): 0
+EXIT_CODE_2 (Teorema390BloqueC5101Verificado.lean): 0
+Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+Axiomas reportados (#print axioms): exclusivamente axiomas estandar de Lean 4
+LEAN_ACTIVOS: 0
+
+'MILO.CierreAmpliado_4080_661.Bloque3.c5101_1' depends on axioms: [propext, Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.c5101_1' depends on axioms: [propext, Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.geometria_norma_y_orden_425_h17_390' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.criterio_algebraico_universal_390' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.exclusion_estricta_bloque_85_169_390' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.testigos_frontera_y_necesidad_m0_390' depends on axioms: [propext, Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.teorema_390_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]

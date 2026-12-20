@@ -1,0 +1,25 @@
+﻿=== REGISTRO DE VERIFICACION FORMAL — TEOREMA #390 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-20 12:39:59
+TOOLCHAIN: leanprover/lean4:v4.36.0 + Mathlib v4.36.0 (serie, LEAN_NUM_THREADS=1, -j 1)
+PAQUETE: Teorema390BloqueC5101
+
+--- [1/2] Teorema390BloqueC5101.lean ---
+'MILO.CierreAmpliado_4080_661.Bloque3.c5101_1' depends on axioms: [propext, Quot.sound]
+EXIT_CODE_1: 0
+
+--- [2/2] Teorema390BloqueC5101Verificado.lean ---
+'MILO.CierreAmpliado_4080_661.Bloque3.c5101_1' depends on axioms: [propext, Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.geometria_norma_y_orden_425_h17_390' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.criterio_algebraico_universal_390' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.exclusion_estricta_bloque_85_169_390' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.testigos_frontera_y_necesidad_m0_390' depends on axioms: [propext, Quot.sound]
+'MILO.CierreAmpliado_4080_661.Bloque3.teorema_390_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+
+LEAN_ACTIVOS: 0
